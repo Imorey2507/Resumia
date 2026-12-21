@@ -1,0 +1,33 @@
+<service>
+  <id>Resumia</id>
+  <name>Resumia V2</name>
+  <description>Resumia web application and its single background worker.</description>
+  <env name="AFI_ROOT" value="%BASE%\..\.." />
+  <env name="AFI_HOST" value="127.0.0.1" />
+  <env name="AFI_PORT" value="8000" />
+  <env name="PYTHONUTF8" value="1" />
+  <env name="PYTHONUNBUFFERED" value="1" />
+  <env name="PYTHONDONTWRITEBYTECODE" value="1" />
+  <env name="DATA_DIR" value="%AFI_ROOT%\data" />
+  <env name="PLAYWRIGHT_BROWSERS_PATH" value="%AFI_ROOT%\runtime\browsers" />
+  <env name="TEMP" value="%AFI_ROOT%\runtime\temp" />
+  <env name="TMP" value="%AFI_ROOT%\runtime\temp" />
+  <executable>%AFI_ROOT%\runtime\venv\Scripts\python.exe</executable>
+  <arguments>-m uvicorn app.main:app --app-dir backend --host %AFI_HOST% --port %AFI_PORT% --loop asyncio --proxy-headers --forwarded-allow-ips 127.0.0.1 --timeout-graceful-shutdown 45 --no-access-log</arguments>
+  <workingdirectory>%AFI_ROOT%</workingdirectory>
+  <serviceaccount>
+    <domain>NT AUTHORITY</domain>
+    <user>LocalService</user>
+  </serviceaccount>
+  <startmode>Automatic</startmode>
+  <delayedAutoStart>true</delayedAutoStart>
+  <stoptimeout>60sec</stoptimeout>
+  <stopparentprocessfirst>true</stopparentprocessfirst>
+  <onfailure action="restart" delay="10 sec" />
+  <resetfailure>1 hour</resetfailure>
+  <logpath>%AFI_ROOT%\logs</logpath>
+  <log mode="roll-by-size">
+    <sizeThreshold>10240</sizeThreshold>
+    <keepFiles>8</keepFiles>
+  </log>
+</service>

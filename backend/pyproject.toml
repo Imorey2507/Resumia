@@ -1,0 +1,11 @@
+[project]
+name = "resumia"
+version = "2.0.0"
+description = "Self-hosted job search and per-job resume PDF preparation"
+license = "AGPL-3.0-only"
+requires-python = ">=3.11"
+dependencies = ["fastapi", "uvicorn", "pydantic>=2", "httpx", "openai", "jinja2", "pymupdf", "python-docx", "python-multipart", "python-dotenv", "playwright", "beautifulsoup4"]
+[dependency-groups]
+dev = ["pytest"]
+[tool.pytest.ini_options]
+pythonpath = ["."]

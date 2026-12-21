@@ -1,0 +1,25 @@
+<service>
+  <id>ResumiaProxy</id>
+  <name>Resumia HTTPS Proxy</name>
+  <description>Caddy HTTPS reverse proxy for Resumia.</description>
+  <!-- Copy this XML and the renamed WinSW executable into ROOT\proxy. -->
+  <env name="AFI_ROOT" value="%BASE%\.." />
+  <env name="XDG_DATA_HOME" value="%AFI_ROOT%\runtime\caddy\data" />
+  <env name="XDG_CONFIG_HOME" value="%AFI_ROOT%\runtime\caddy\config" />
+  <executable>%BASE%\caddy.exe</executable>
+  <arguments>run --config "%BASE%\Caddyfile" --adapter caddyfile</arguments>
+  <workingdirectory>%BASE%</workingdirectory>
+  <serviceaccount>
+    <domain>NT AUTHORITY</domain>
+    <user>LocalService</user>
+  </serviceaccount>
+  <startmode>Automatic</startmode>
+  <delayedAutoStart>true</delayedAutoStart>
+  <stoptimeout>60sec</stoptimeout>
+  <onfailure action="restart" delay="10 sec" />
+  <logpath>%AFI_ROOT%\logs</logpath>
+  <log mode="roll-by-size">
+    <sizeThreshold>10240</sizeThreshold>
+    <keepFiles>8</keepFiles>
+  </log>
+</service>

@@ -1,0 +1,4 @@
+# Replace this hostname with your own DNS name before starting the proxy.
+intern.example.com {
+    reverse_proxy 127.0.0.1:8000
+}
